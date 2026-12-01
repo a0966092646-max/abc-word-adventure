@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC Word Adventure — Simple 2-Button Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#00174B',
+        'secondary': '#F59E0B',
+        'on-secondary': '#0F172A',
+        'secondary-container': '#FFEEDE',
+        'on-secondary-container': '#2A1700',
+        'accent': '#EC4899',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFECF1',
+        'on-accent-container': '#3E0022',
+        'surface': '#EFF6FF',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#EAF1FA',
+        'on-surface-muted': '#40484F',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'try-again': '#FFE4E6',
+        'on-try-again': '#881337',
+        'outline': '#CBD5E1',
+        'outline-strong': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '20px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Comic Neue"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '104px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-md': ['18px', { lineHeight: '26px', fontWeight: '700' }],
+        'label-lg': ['18px', { lineHeight: '22px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '150ms',
+        'bounce': '280ms',
+        'card-flip': '300ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'bounce': '0ms',
+        'card-flip': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'card-flip': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] bg-surface relative overflow-x-hidden flex flex-col items-center pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md md:max-w-2xl lg:max-w-3xl px-4 pt-4 flex flex-col gap-6 relative z-10">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-3">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="min-h-[56px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-on-secondary border-4 border-on-secondary-container shadow-[0_5px_0_rgba(15,23,42,0.14),inset_0_3px_4px_rgba(255,255,255,0.65)]">
+          <svg class="w-6 h-6 text-on-secondary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">9</span>
+        </span>
+
+        <h1 class="font-headline text-title-lg text-on-surface text-center">ABC Adventure</h1>
+
+        <button id="sound-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sound" aria-pressed="true" class="min-h-[56px] min-w-[56px] p-3 rounded-full bg-surface-card text-on-surface border-4 border-outline-strong shadow-[0_5px_0_rgba(15,23,42,0.12),inset_0_4px_6px_rgba(255,255,255,0.9)] hover:bg-primary-container active:translate-y-1 transition-transform duration-press ease-press cursor-pointer inline-flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Large Black Cat Guide Welcome Hero -->
+      <section class="bg-surface-card rounded-xl border-4 border-outline p-5 shadow-[0_12px_0_rgba(15,23,42,0.10),inset_0_4px_8px_rgba(255,255,255,0.9)] flex flex-col items-center text-center gap-3">
+        <div class="relative">
+          <div class="w-28 h-28 rounded-xl bg-primary-container border-4 border-primary overflow-hidden">
+            <img src="data:image/webp;base64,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" alt="Cute tuxedo kitten guide" class="w-full h-full object-cover">
+          </div>
+          <button type="button" onclick="try{if(&#39;speechSynthesis&#39; in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(&#39;Meow! Tap blue to learn words, or pink to play games!&#39;);u.rate=0.9;window.speechSynthesis.speak(u);}}catch(e){}" aria-label="Hear guide" class="absolute -bottom-2 -right-2 min-h-[48px] min-w-[48px] p-2.5 rounded-full bg-secondary text-on-secondary border-4 border-on-secondary-container shadow-[0_4px_0_rgba(15,23,42,0.16)] cursor-pointer inline-flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+        </div>
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Meow! Let&#39;s play!</h2>
+      </section>
+
+      <!-- Two Giant Picture-First Action Buttons -->
+      <main class="flex flex-col gap-4">
+        <a href="flashcards.html" data-component-id="card-action-primary" data-component-type="card" data-component-variant="action-primary" class="min-h-[112px] w-full px-6 py-5 rounded-xl bg-primary text-on-primary border-4 border-on-primary-container shadow-[0_10px_0_rgba(15,23,42,0.18),inset_0_5px_8px_rgba(255,255,255,0.4)] hover:brightness-105 active:translate-y-1 transition-transform duration-press ease-press flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-surface-card text-primary flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"></path></svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">ABC</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Learn Words</span>
+            </div>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+
+        <a href="game1.html" data-component-id="card-action-accent" data-component-type="card" data-component-variant="action-accent" class="min-h-[112px] w-full px-6 py-5 rounded-xl bg-accent text-on-accent border-4 border-on-accent-container shadow-[0_10px_0_rgba(15,23,42,0.18),inset_0_5px_8px_rgba(255,255,255,0.5)] hover:brightness-105 active:translate-y-1 transition-transform duration-press ease-press flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-surface-card text-on-accent flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">Play!</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">5 Fun Games</span>
+            </div>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t-4 border-outline shadow-[0_-6px_20px_rgba(15,23,42,0.08)]">
+      <div class="max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-3 py-2 grid grid-cols-4 gap-2">
+        <a href="index.html" aria-current="page" class="min-h-[56px] rounded-lg bg-primary-container text-on-primary-container border-3 border-primary flex flex-col items-center justify-center gap-0.5 py-1.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+        </a>
+        <a href="garden.html" class="min-h-[56px] rounded-lg text-on-surface-muted hover:bg-surface-muted flex flex-col items-center justify-center gap-0.5 py-1.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"></path></svg>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Learn</span>
+        </a>
+        <a href="game1.html" class="min-h-[56px] rounded-lg text-on-surface-muted hover:bg-surface-muted flex flex-col items-center justify-center gap-0.5 py-1.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Games</span>
+        </a>
+        <a href="results.html" class="min-h-[56px] rounded-lg text-on-surface-muted hover:bg-surface-muted flex flex-col items-center justify-center gap-0.5 py-1.5">
+          <svg class="w-6 h-6 text-secondary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Stars</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
